@@ -5,20 +5,26 @@ Control your application's event lifecycle.
 
 The `Electron.App` API provides comprehensive control over your application's lifecycle, including startup, shutdown, window management, and system integration. It handles application-level events and provides methods for managing the overall application state.
 
-## 📄 Properties
+## Properties
 
-### `CommandLine` 📄
+📋 (clipboard) - represents stored data/configuration
+📦 (package) - represents contained/bundled data
+📊 (bar chart) - represents data properties
+🔲 (blue square) - simple geometric shape
+📄 (page) - represents documented properties
+
+#### `CommandLine` 📄
 A `CommandLine` object that allows you to read and manipulate the command line arguments that Chromium uses.
 
-### `IsReady` 📄
+#### `IsReady` 📄
 Application host fully started.
 
-### `Name` 📄
+#### `Name` 📄
 A string property that indicates the current application's name, which is the name in the application's package.json file.
 
 Usually the name field of package.json is a short lowercase name, according to the npm modules spec. You should usually also specify a productName field, which is your application's full capitalized name, and which will be preferred over name by Electron.
 
-### `NameAsync` 📄
+#### `NameAsync` 📄
 A `Task<string>` property that indicates the current application's name, which is the name in the application's package.json file.
 
 Usually the name field of package.json is a short lowercase name, according to the npm modules spec. You should usually also specify a productName field, which is your application's full capitalized name, and which will be preferred over name by Electron.
@@ -35,13 +41,13 @@ This is the user agent that will be used when no user agent is set at the webCon
 
 ## 🧊 Methods
 
-### 🧊 `AddRecentDocument(string path)` 
+#### 🧊 `AddRecentDocument(string path)` 
 Adds path to the recent documents list. This list is managed by the OS. On Windows you can visit the list from the task bar, and on macOS you can visit it from dock menu.
 
-### 🧊 `ClearRecentDocuments()`
+#### 🧊 `ClearRecentDocuments()`
 Clears the recent documents list.
 
-### 🧊 `Exit(int exitCode = 0)`
+#### 🧊 `Exit(int exitCode = 0)`
 All windows will be closed immediately without asking user and the BeforeQuit and WillQuit events will not be emitted.
 
 **Parameters:**
