@@ -20,7 +20,7 @@ The new package architecture reflects a clearer separation of concerns:
 - **ElectronNET.Core.AspNet** - ASP.NET-specific runtime components
 
 This modular approach allows projects to include only what they need while maintaining the flexibility to scale from simple console applications to complex web applications.  
-More about the avaílable nuget packages: [Package Description](Package-Description).
+More about the available nuget packages: [Package Description](Package-Description).
 
 ## Beyond ASP.NET: Console Application Support
 
