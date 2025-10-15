@@ -5,22 +5,20 @@ Show native desktop notifications with custom content and actions.
 
 The `Electron.Notification` API provides the ability to show native desktop notifications with custom titles, bodies, icons, and actions. Notifications work across Windows, macOS, and Linux with platform-specific behavior.
 
-## Key Methods
+## Methods
 
-### Basic Notifications
+#### 🧊 `Task<bool> IsSupportedAsync()`
+Check if desktop notifications are supported on the current platform.
 
-#### Show(NotificationOptions)
+**Returns:**
+
+Whether or not desktop notifications are supported on the current system.
+
+#### 🧊 `void Show(NotificationOptions notificationOptions)`
+Create OS desktop notifications with the specified options.
 
 **Parameters:**
 - `notificationOptions` - Notification configuration options
-
-**Description:** Create OS desktop notifications with the specified options.
-
-#### IsSupportedAsync()
-
-**Returns:** Whether or not desktop notifications are supported on the current system.
-
-**Description:** Check if desktop notifications are supported on the current platform.
 
 ## Usage Examples
 

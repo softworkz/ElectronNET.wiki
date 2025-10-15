@@ -5,30 +5,26 @@ Execute native JavaScript/TypeScript code from the host process.
 
 The `Electron.HostHook` API allows you to execute native JavaScript/TypeScript code from the host process. This enables advanced integration scenarios where you need to run custom JavaScript code or access Node.js APIs directly.
 
-## Key Methods
+## Methods
 
-### Synchronous Execution
-
-#### Call(string, params dynamic[])
+#### 🧊 `void Call(string socketEventName, params dynamic[] arguments)`
+Execute native JavaScript/TypeScript code synchronously.
 
 **Parameters:**
 - `socketEventName` - Socket name registered on the host
 - `arguments` - Optional parameters
 
-**Description:** Execute native JavaScript/TypeScript code synchronously.
-
-### Asynchronous Execution
-
-#### CallAsync<T>(string, params dynamic[])
+#### 🧊 `Task<T> CallAsync<T>(string socketEventName, params dynamic[] arguments)`
+Execute native JavaScript/TypeScript code asynchronously with type-safe return values.
 
 **Parameters:**
 - `T` - Expected return type
 - `socketEventName` - Socket name registered on the host
 - `arguments` - Optional parameters
 
-**Returns:** Task<T> with the result from the executed host code.
+**Returns:**
 
-**Description:** Execute native JavaScript/TypeScript code asynchronously with type-safe return values.
+Task<T> with the result from the executed host code.
 
 ## Usage Examples
 

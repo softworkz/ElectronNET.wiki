@@ -5,83 +5,79 @@ Desktop integration for opening files, URLs, and accessing system paths.
 
 The `Electron.Shell` API provides system integration functionality for opening files and URLs with their default applications, managing trash/recycle bin, and creating/reading shortcut links.
 
-## Key Methods
+## Methods
 
-### File Operations
+#### 🧊 `void Beep()`
+Play the beep sound.
 
-#### ShowItemInFolderAsync(string)
-
-**Parameters:**
-- `fullPath` - The full path to the directory or file
-
-**Description:** Show the given file in a file manager. If possible, select the file.
-
-#### OpenPathAsync(string)
-
-**Parameters:**
-- `path` - The path to the directory or file
-
-**Returns:** The error message corresponding to the failure if a failure occurred, otherwise empty string.
-
-**Description:** Open the given file in the desktop's default manner.
-
-#### TrashItemAsync(string)
-
-**Parameters:**
-- `fullPath` - The full path to the directory or file
-
-**Returns:** Whether the item was successfully moved to the trash.
-
-**Description:** Move the given file to trash and returns a bool status for the operation.
-
-### URL Operations
-
-#### OpenExternalAsync(string)
+#### 🧊 `Task<string> OpenExternalAsync(string url)`
+Open the given external protocol URL in the desktop's default manner (e.g., mailto: URLs in the user's default mail agent).
 
 **Parameters:**
 - `url` - Max 2081 characters on windows
 
-**Returns:** The error message corresponding to the failure if a failure occurred, otherwise empty string.
+**Returns:**
 
-**Description:** Open the given external protocol URL in the desktop's default manner (e.g., mailto: URLs in the user's default mail agent).
+The error message corresponding to the failure if a failure occurred, otherwise empty string.
 
-#### OpenExternalAsync(string, OpenExternalOptions)
+#### 🧊 `Task<string> OpenExternalAsync(string url, OpenExternalOptions options)`
+Open the given external protocol URL with additional options.
 
 **Parameters:**
 - `url` - Max 2081 characters on windows
 - `options` - Controls the behavior of OpenExternal
 
-**Returns:** The error message corresponding to the failure if a failure occurred, otherwise empty string.
+**Returns:**
 
-**Description:** Open the given external protocol URL with additional options.
+The error message corresponding to the failure if a failure occurred, otherwise empty string.
 
-### System Operations
+#### 🧊 `Task<string> OpenPathAsync(string path)`
+Open the given file in the desktop's default manner.
 
-#### Beep
+**Parameters:**
+- `path` - The path to the directory or file
 
-**Description:** Play the beep sound.
+**Returns:**
 
-### Shortcut Management
+The error message corresponding to the failure if a failure occurred, otherwise empty string.
 
-#### WriteShortcutLinkAsync(string, ShortcutLinkOperation, ShortcutDetails)
+#### 🧊 `Task<ShortcutDetails> ReadShortcutLinkAsync(string shortcutPath)`
+Resolves the shortcut link at shortcutPath. An exception will be thrown when any error happens.
+
+**Parameters:**
+- `shortcutPath` - The path to the shortcut
+
+**Returns:**
+
+ShortcutDetails of the shortcut.
+
+#### 🧊 `Task ShowItemInFolderAsync(string fullPath)`
+Show the given file in a file manager. If possible, select the file.
+
+**Parameters:**
+- `fullPath` - The full path to the directory or file
+
+#### 🧊 `Task<bool> TrashItemAsync(string fullPath)`
+Move the given file to trash and returns a bool status for the operation.
+
+**Parameters:**
+- `fullPath` - The full path to the directory or file
+
+**Returns:**
+
+Whether the item was successfully moved to the trash.
+
+#### 🧊 `Task<bool> WriteShortcutLinkAsync(string shortcutPath, ShortcutLinkOperation operation, ShortcutDetails options)`
+Creates or updates a shortcut link at shortcutPath.
 
 **Parameters:**
 - `shortcutPath` - The path to the shortcut
 - `operation` - Default is ShortcutLinkOperation.Create
 - `options` - Structure of a shortcut
 
-**Returns:** Whether the shortcut was created successfully.
+**Returns:**
 
-**Description:** Creates or updates a shortcut link at shortcutPath.
-
-#### ReadShortcutLinkAsync(string)
-
-**Parameters:**
-- `shortcutPath` - The path to the shortcut
-
-**Returns:** ShortcutDetails of the shortcut.
-
-**Description:** Resolves the shortcut link at shortcutPath. An exception will be thrown when any error happens.
+Whether the shortcut was created successfully.
 
 ## Usage Examples
 

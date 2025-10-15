@@ -5,115 +5,92 @@ Add icons and context menus to the system's notification area.
 
 The `Electron.Tray` API provides the ability to add icons and context menus to the system's notification area (system tray). This allows applications to provide quick access to common functions and maintain a presence in the system even when windows are closed.
 
-## Key Methods
+## Properties
 
-### Tray Creation and Management
+#### 📋 `IReadOnlyCollection<MenuItem> MenuItems`
+Gets a read-only collection of all current tray menu items.
 
-#### Show(string, MenuItem)
+## Methods
+
+#### 🧊 `void Destroy()`
+Destroys the tray icon immediately.
+
+#### 🧊 `void DisplayBalloon(DisplayBalloonOptions options)`
+Windows: Displays a tray balloon notification.
+
+**Parameters:**
+- `options` - Balloon notification options
+
+#### 🧊 `Task<bool> IsDestroyedAsync()`
+Check if the tray icon has been destroyed.
+
+**Returns:**
+
+Whether the tray icon is destroyed.
+
+#### 🧊 `void SetImage(string image)`
+Sets the image associated with this tray icon.
+
+**Parameters:**
+- `image` - New image for the tray icon
+
+#### 🧊 `void SetPressedImage(string image)`
+Sets the image associated with this tray icon when pressed on macOS.
+
+**Parameters:**
+- `image` - Image for pressed state
+
+#### 🧊 `void SetTitle(string title)`
+macOS: Sets the title displayed aside of the tray icon in the status bar.
+
+**Parameters:**
+- `title` - Title text
+
+#### 🧊 `void SetToolTip(string toolTip)`
+Sets the hover text for this tray icon.
+
+**Parameters:**
+- `toolTip` - Tooltip text
+
+#### 🧊 `void Show(string image)`
+Shows the tray icon without a context menu.
+
+**Parameters:**
+- `image` - The image to use for the tray icon
+
+#### 🧊 `void Show(string image, MenuItem menuItem)`
+Shows the tray icon with a single menu item.
 
 **Parameters:**
 - `image` - The image to use for the tray icon
 - `menuItem` - Single menu item for the tray context menu
 
-**Description:** Shows the tray icon with a single menu item.
-
-#### Show(string, MenuItem[])
+#### 🧊 `void Show(string image, MenuItem[] menuItems)`
+Shows the tray icon with multiple menu items.
 
 **Parameters:**
 - `image` - The image to use for the tray icon
 - `menuItems` - Array of menu items for the tray context menu
 
-**Description:** Shows the tray icon with multiple menu items.
-
-#### Show(string)
-
-**Parameters:**
-- `image` - The image to use for the tray icon
-
-**Description:** Shows the tray icon without a context menu.
-
-#### Destroy()
-
-**Description:** Destroys the tray icon immediately.
-
-#### IsDestroyedAsync()
-
-**Returns:** Whether the tray icon is destroyed.
-
-**Description:** Check if the tray icon has been destroyed.
-
-### Tray Appearance
-
-#### SetImage(string)
-
-**Parameters:**
-- `image` - New image for the tray icon
-
-**Description:** Sets the image associated with this tray icon.
-
-#### SetPressedImage(string)
-
-**Parameters:**
-- `image` - Image for pressed state
-
-**Description:** Sets the image associated with this tray icon when pressed on macOS.
-
-#### SetToolTip(string)
-
-**Parameters:**
-- `toolTip` - Tooltip text
-
-**Description:** Sets the hover text for this tray icon.
-
-#### SetTitle(string)
-
-**Parameters:**
-- `title` - Title text
-
-**Description:** macOS: Sets the title displayed aside of the tray icon in the status bar.
-
-### Windows-Specific Features
-
-#### DisplayBalloon(DisplayBalloonOptions)
-
-**Parameters:**
-- `options` - Balloon notification options
-
-**Description:** Windows: Displays a tray balloon notification.
-
 ## Events
 
-### OnClick
+#### ⚡ `OnBalloonClick`
+Windows: Emitted when the tray balloon is clicked.
 
-**Description:** Emitted when the tray icon is clicked.
+#### ⚡ `OnBalloonClosed`
+Windows: Emitted when the tray balloon is closed because of timeout or user manually closes it.
 
-### OnRightClick
+#### ⚡ `OnBalloonShow`
+Windows: Emitted when the tray balloon shows.
 
-**Description:** macOS, Windows: Emitted when the tray icon is right clicked.
+#### ⚡ `OnClick`
+Emitted when the tray icon is clicked.
 
-### OnDoubleClick
+#### ⚡ `OnDoubleClick`
+macOS, Windows: Emitted when the tray icon is double clicked.
 
-**Description:** macOS, Windows: Emitted when the tray icon is double clicked.
-
-### OnBalloonShow
-
-**Description:** Windows: Emitted when the tray balloon shows.
-
-### OnBalloonClick
-
-**Description:** Windows: Emitted when the tray balloon is clicked.
-
-### OnBalloonClosed
-
-**Description:** Windows: Emitted when the tray balloon is closed because of timeout or user manually closes it.
-
-## Properties
-
-### MenuItems
-
-**Type:** IReadOnlyCollection<MenuItem>
-
-**Description:** Gets a read-only collection of all current tray menu items.
+#### ⚡ `OnRightClick`
+macOS, Windows: Emitted when the tray icon is right clicked.
 
 ## Usage Examples
 

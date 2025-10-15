@@ -5,37 +5,33 @@ Register global keyboard shortcuts that work even when the application is not fo
 
 The `Electron.GlobalShortcut` API provides the ability to register global keyboard shortcuts that can be triggered even when the application does not have keyboard focus. This is useful for creating system-wide hotkeys and shortcuts.
 
-## Key Methods
+## Methods
 
-### Shortcut Registration
+#### 🧊 `Task<bool> IsRegisteredAsync(string accelerator)`
+Check if the accelerator is registered.
 
-#### Register(string, Action)
+**Parameters:**
+- `accelerator` - Keyboard shortcut to check
+
+**Returns:**
+
+Whether this application has registered the accelerator.
+
+#### 🧊 `void Register(string accelerator, Action function)`
+Registers a global shortcut of accelerator. The callback is called when the registered shortcut is pressed by the user.
 
 **Parameters:**
 - `accelerator` - Keyboard shortcut combination
 - `function` - Callback function to execute when shortcut is pressed
 
-**Description:** Registers a global shortcut of accelerator. The callback is called when the registered shortcut is pressed by the user.
-
-#### IsRegisteredAsync(string)
-
-**Parameters:**
-- `accelerator` - Keyboard shortcut to check
-
-**Returns:** Whether this application has registered the accelerator.
-
-**Description:** Check if the accelerator is registered.
-
-#### Unregister(string)
+#### 🧊 `void Unregister(string accelerator)`
+Unregisters the global shortcut of accelerator.
 
 **Parameters:**
 - `accelerator` - Keyboard shortcut to unregister
 
-**Description:** Unregisters the global shortcut of accelerator.
-
-#### UnregisterAll()
-
-**Description:** Unregisters all of the global shortcuts.
+#### 🧊 `void UnregisterAll()`
+Unregisters all of the global shortcuts.
 
 ## Usage Examples
 

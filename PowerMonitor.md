@@ -7,33 +7,26 @@ The `Electron.PowerMonitor` API provides access to system power events and state
 
 ## Events
 
-### OnLockScreen
+#### ⚡ `OnAC`
+Emitted when the system changes to AC power.
 
-**Description:** Emitted when the system is about to lock the screen.
+#### ⚡ `OnBattery`
+Emitted when system changes to battery power.
 
-### OnUnLockScreen
+#### ⚡ `OnLockScreen`
+Emitted when the system is about to lock the screen.
 
-**Description:** Emitted when the system is about to unlock the screen.
+#### ⚡ `OnResume`
+Emitted when system is resuming.
 
-### OnSuspend
+#### ⚡ `OnShutdown`
+Emitted when the system is about to reboot or shut down.
 
-**Description:** Emitted when the system is suspending.
+#### ⚡ `OnSuspend`
+Emitted when the system is suspending.
 
-### OnResume
-
-**Description:** Emitted when system is resuming.
-
-### OnAC
-
-**Description:** Emitted when the system changes to AC power.
-
-### OnBattery
-
-**Description:** Emitted when system changes to battery power.
-
-### OnShutdown
-
-**Description:** Emitted when the system is about to reboot or shut down.
+#### ⚡ `OnUnLockScreen`
+Emitted when the system is about to unlock the screen.
 
 ## Usage Examples
 

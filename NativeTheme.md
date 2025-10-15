@@ -5,48 +5,46 @@ Detect and respond to changes in Chromium's native color theme.
 
 The `Electron.NativeTheme` API provides access to Chromium's native color theme information and allows you to detect and respond to changes in the system's dark/light mode settings. This enables your application to automatically adapt to the user's theme preferences.
 
-## Key Methods
+## Methods
 
-### Theme Source Control
+#### 🧊 `Task<ThemeSourceMode> GetThemeSourceAsync()`
+Get the current theme source setting.
 
-#### `SetThemeSource(ThemeSourceMode)`
+**Returns:**
+
+A `ThemeSourceMode` property that can be `ThemeSourceMode.System`, `ThemeSourceMode.Light` or `ThemeSourceMode.Dark`.
+
+#### 🧊 `void SetThemeSource(ThemeSourceMode themeSourceMode)`
+Setting this property to `ThemeSourceMode.System` will remove the override and everything will be reset to the OS default. By default 'ThemeSource' is `ThemeSourceMode.System`.
 
 **Parameters:**
 - `themeSourceMode` - The new ThemeSource
 
-**Description:** Setting this property to `ThemeSourceMode.System` will remove the override and everything will be reset to the OS default. By default 'ThemeSource' is `ThemeSourceMode.System`.
+#### 🧊 `Task<bool> ShouldUseDarkColorsAsync()`
+Check if the system is currently using dark colors.
 
-#### `GetThemeSourceAsync()`
+**Returns:**
 
-**Returns:** A `ThemeSourceMode` property that can be `ThemeSourceMode.System`, `ThemeSourceMode.Light` or `ThemeSourceMode.Dark`.
+A bool for if the OS / Chromium currently has a dark mode enabled or is being instructed to show a dark-style UI.
 
-**Description:** Get the current theme source setting.
+#### 🧊 `Task<bool> ShouldUseHighContrastColorsAsync()`
+Check if the system is currently using high contrast colors.
 
-### Theme Detection
+**Returns:**
 
-#### ShouldUseDarkColorsAsync()
+A bool for if the OS / Chromium currently has high-contrast mode enabled or is being instructed to show a high-contrast UI.
 
-**Returns:** A bool for if the OS / Chromium currently has a dark mode enabled or is being instructed to show a dark-style UI.
+#### 🧊 `Task<bool> ShouldUseInvertedColorSchemeAsync()`
+Check if the system is currently using an inverted color scheme.
 
-**Description:** Check if the system is currently using dark colors.
+**Returns:**
 
-#### ShouldUseHighContrastColorsAsync()
-
-**Returns:** A bool for if the OS / Chromium currently has high-contrast mode enabled or is being instructed to show a high-contrast UI.
-
-**Description:** Check if the system is currently using high contrast colors.
-
-#### ShouldUseInvertedColorSchemeAsync()
-
-**Returns:** A bool for if the OS / Chromium currently has an inverted color scheme or is being instructed to use an inverted color scheme.
-
-**Description:** Check if the system is currently using an inverted color scheme.
+A bool for if the OS / Chromium currently has an inverted color scheme or is being instructed to use an inverted color scheme.
 
 ## Events
 
-### Updated
-
-**Description:** Emitted when something in the underlying NativeTheme has changed. This normally means that either the value of ShouldUseDarkColorsAsync, ShouldUseHighContrastColorsAsync or ShouldUseInvertedColorSchemeAsync has changed.
+#### ⚡ `Updated`
+Emitted when something in the underlying NativeTheme has changed. This normally means that either the value of ShouldUseDarkColorsAsync, ShouldUseHighContrastColorsAsync or ShouldUseInvertedColorSchemeAsync has changed.
 
 ## Usage Examples
 
@@ -182,13 +180,6 @@ var window = await Electron.WindowManager.CreateWindowAsync(windowOptions);
 - [Electron.WindowManager](WindowManager) - Apply theme to windows
 - [Electron.Screen](Screen) - Screen-related theme considerations
 - [Electron.App](App) - Application-level theme events
-
-## Next Steps
-
-- [Electron.WindowManager](WindowManager) - Apply theme settings to windows
-- [Electron.Screen](Screen) - Handle theme changes with display settings
-- [Electron.App](App) - Coordinate theme changes at application level
-- [API Overview](Overview) - Explore other Electron APIs
 
 ## Additional Resources
 

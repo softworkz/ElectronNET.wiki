@@ -3,6 +3,7 @@
 <img src="wiki/Wiki.svg" width="80%" valign="middle" />
 
 - [Home](Home)<img src="wiki/trans.png" width="2" height="22" valign="bottom">
+- [About this Project](About)<img src="wiki/trans.png" width="2" height="22" valign="bottom">
 
 <img src="wiki/Electron.NET-Core.svg" width="80%" valign="middle" />
 

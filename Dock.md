@@ -5,98 +5,82 @@ Control your app in the macOS dock.
 
 The `Electron.Dock` API provides control over your application's appearance and behavior in the macOS dock. This includes bouncing the dock icon, setting badges, managing menus, and controlling visibility.
 
-## Key Methods
+## Properties
 
-### Dock Icon Animation
+#### 📋 `IReadOnlyCollection<MenuItem> MenuItems`
+Gets a read-only collection of all current dock menu items.
 
-#### BounceAsync(DockBounceType, CancellationToken)
+## Methods
+
+#### 🧊 `Task<int> BounceAsync(DockBounceType type, CancellationToken cancellationToken = default)`
+When `DockBounceType.Critical` is passed, the dock icon will bounce until either the application becomes active or the request is canceled. When `DockBounceType.Informational` is passed, the dock icon will bounce for one second. However, the request remains active until either the application becomes active or the request is canceled.
+
+Note: This method can only be used while the app is not focused; when the app is focused it will return -1.
 
 **Parameters:**
-- `type` - Can be critical or informational
-- `cancellationToken` (optional) - The cancellation token
+- `type` - Can be critical or informational. The default is informational.
+- `cancellationToken` - The cancellation token
 
-**Returns:** An ID representing the request.
+**Returns:**
 
-**Description:** When `DockBounceType.Critical` is passed, the dock icon will bounce until either the application becomes active or the request is canceled. When `DockBounceType.Informational` is passed, the dock icon will bounce for one second.
+An ID representing the request.
 
-#### CancelBounce(int)
+#### 🧊 `void CancelBounce(int id)`
+Cancel the bounce of id.
 
 **Parameters:**
 - `id` - Id of the request
 
-**Description:** Cancel the bounce of id.
-
-### Badge Management
-
-#### SetBadge(string)
-
-**Parameters:**
-- `text` - Badge text to display
-
-**Description:** Sets the string to be displayed in the dock's badging area.
-
-#### GetBadgeAsync(CancellationToken)
-
-**Returns:** The badge string of the dock.
-
-**Description:** Gets the string to be displayed in the dock's badging area.
-
-### Dock Menu
-
-#### SetMenu(MenuItem[])
-
-**Parameters:**
-- `menuItems` - Array of menu items for the dock menu
-
-**Description:** Sets the application's dock menu.
-
-#### GetMenu(CancellationToken)
-
-**Returns:** The application's dock menu.
-
-**Description:** Gets the application's dock menu.
-
-### Icon Management
-
-#### SetIcon(string)
-
-**Parameters:**
-- `image` - Icon image path
-
-**Description:** Sets the image associated with this dock icon.
-
-### Visibility Control
-
-#### Hide()
-
-**Description:** Hides the dock icon.
-
-#### Show()
-
-**Description:** Shows the dock icon.
-
-#### IsVisibleAsync(CancellationToken)
-
-**Returns:** Whether the dock icon is visible.
-
-**Description:** Whether the dock icon is visible. The app.dock.show() call is asynchronous so this method might not return true immediately after that call.
-
-### Download Notifications
-
-#### DownloadFinished(string)
+#### 🧊 `void DownloadFinished(string filePath)`
+Bounces the Downloads stack if the filePath is inside the Downloads folder.
 
 **Parameters:**
 - `filePath` - Path to the downloaded file
 
-**Description:** Bounces the Downloads stack if the filePath is inside the Downloads folder.
+#### 🧊 `Task<string> GetBadgeAsync(CancellationToken cancellationToken = default)`
+Gets the string to be displayed in the dock's badging area.
 
-## Properties
+**Returns:**
 
-### MenuItems
+The badge string of the dock.
 
-**Type:** IReadOnlyCollection<MenuItem>
+#### 🧊 `Task<Menu> GetMenu(CancellationToken cancellationToken = default)`
+Gets the application's dock menu.
 
-**Description:** Gets a read-only collection of all current dock menu items.
+**Returns:**
+
+The application's dock menu.
+
+#### 🧊 `void Hide()`
+Hides the dock icon.
+
+#### 🧊 `Task<bool> IsVisibleAsync(CancellationToken cancellationToken = default)`
+Whether the dock icon is visible. The app.dock.show() call is asynchronous so this method might not return true immediately after that call.
+
+**Returns:**
+
+Whether the dock icon is visible.
+
+#### 🧊 `void SetBadge(string text)`
+Sets the string to be displayed in the dock's badging area.
+
+**Parameters:**
+- `text` - Badge text to display
+
+#### 🧊 `void SetIcon(string image)`
+Sets the image associated with this dock icon.
+
+**Parameters:**
+- `image` - Icon image path
+
+#### 🧊 `void SetMenu(MenuItem[] menuItems)`
+Sets the application's dock menu.
+
+**Parameters:**
+- `menuItems` - Array of menu items for the dock menu
+
+#### 🧊 `void Show()`
+Shows the dock icon.
 
 ## Usage Examples
 

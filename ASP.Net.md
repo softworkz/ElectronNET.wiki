@@ -89,6 +89,20 @@ If you want to launch a specific URL, you can retrieve the actual ASP.NET port f
 For projects using the traditional `Startup.cs` pattern, please see "Traditional ASP.NET Core" in the [Migration Guide](Migration-Guide).
 
 
+### 5. Dependency Injection
+
+ElectronNET.API can be added to your DI container within the `Startup` class. All of the modules available in Electron will be added as Singletons.
+
+```csharp
+using ElectronNET.API;
+
+public void ConfigureServices(IServiceCollection services)
+{
+    services.AddElectron();
+}
+```
+
+
 ## 🚀 Next Steps
 
 - **[Debugging](Debugging)** - Learn about ASP.NET debugging features

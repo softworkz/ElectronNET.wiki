@@ -5,133 +5,91 @@ Handle application updates and installation processes.
 
 The `Electron.AutoUpdater` API provides comprehensive functionality for handling application updates, including checking for updates, downloading, and installation. It supports multiple update providers and platforms with automatic update capabilities.
 
-## Key Methods
-
-### Update Checking
-
-#### CheckForUpdatesAsync()
-
-**Returns:** UpdateCheckResult with information about available updates.
-
-**Description:** Asks the server whether there is an update.
-
-#### CheckForUpdatesAndNotifyAsync()
-
-**Returns:** UpdateCheckResult with information about available updates.
-
-**Description:** Asks the server whether there is an update and notifies the user if an update is available.
-
-### Update Management
-
-#### DownloadUpdateAsync()
-
-**Returns:** Path to downloaded file.
-
-**Description:** Start downloading update manually. Use this method if AutoDownload option is set to false.
-
-#### QuitAndInstall(bool, bool)
-
-**Parameters:**
-- `isSilent` (optional) - Windows-only: Runs the installer in silent mode. Defaults to false
-- `isForceRunAfter` - Run the app after finish even on silent install. Not applicable for macOS
-
-**Description:** Restarts the app and installs the update after it has been downloaded. Should only be called after update-downloaded has been emitted.
-
-### Configuration
-
-#### GetFeedURLAsync()
-
-**Returns:** Feed URL.
-
-**Description:** Get the current feed URL.
-
 ## Properties
 
-### AutoDownload
+#### 📋 `bool AllowDowngrade`
+Whether to allow version downgrade. Default is false.
 
-**Type:** bool
+#### 📋 `bool AllowPrerelease`
+GitHub provider only. Whether to allow update to pre-release versions. Defaults to true if application version contains prerelease components.
 
-**Description:** Whether to automatically download an update when it is found. Default is true.
+#### 📋 `bool AutoDownload`
+Whether to automatically download an update when it is found. Default is true.
 
-### AutoInstallOnAppQuit
+#### 📋 `bool AutoInstallOnAppQuit`
+Whether to automatically install a downloaded update on app quit. Applicable only on Windows and Linux.
 
-**Type:** bool
+#### 📋 `string Channel`
+Get the update channel. Not applicable for GitHub. Doesn't return channel from the update configuration, only if was previously set.
 
-**Description:** Whether to automatically install a downloaded update on app quit. Applicable only on Windows and Linux.
+#### 📋 `Task<string> ChannelAsync`
+Get the update channel. Not applicable for GitHub. Doesn't return channel from the update configuration, only if was previously set.
 
-### AllowPrerelease
+#### 📋 `Task<SemVer> CurrentVersionAsync`
+Get the current application version.
 
-**Type:** bool
+#### 📋 `bool FullChangelog`
+GitHub provider only. Get all release notes (from current version to latest), not just the latest. Default is false.
 
-**Description:** GitHub provider only. Whether to allow update to pre-release versions. Defaults to true if application version contains prerelease components.
+#### 📋 `Dictionary<string, string> RequestHeaders`
+The request headers.
 
-### FullChangelog
+#### 📋 `Task<Dictionary<string, string>> RequestHeadersAsync`
+Get the current request headers.
 
-**Type:** bool
+#### 📋 `string UpdateConfigPath`
+For test only. Configuration path for updates.
 
-**Description:** GitHub provider only. Get all release notes (from current version to latest), not just the latest. Default is false.
+## Methods
 
-### AllowDowngrade
+#### 🧊 `Task<UpdateCheckResult> CheckForUpdatesAndNotifyAsync()`
+Asks the server whether there is an update and notifies the user if an update is available.
 
-**Type:** bool
+#### 🧊 `Task<UpdateCheckResult> CheckForUpdatesAsync()`
+Asks the server whether there is an update.
 
-**Description:** Whether to allow version downgrade. Default is false.
+#### 🧊 `Task<string> DownloadUpdateAsync()`
+Start downloading update manually. Use this method if AutoDownload option is set to false.
 
-### UpdateConfigPath
+**Returns:**
 
-**Type:** string
+Path to downloaded file.
 
-**Description:** For test only. Configuration path for updates.
+#### 🧊 `Task<string> GetFeedURLAsync()`
+Get the current feed URL.
 
-### CurrentVersionAsync
+**Returns:**
 
-**Type:** Task<SemVer>
+Feed URL.
 
-**Returns:** The current application version.
+#### 🧊 `void QuitAndInstall(bool isSilent = false, bool isForceRunAfter = false)`
+Restarts the app and installs the update after it has been downloaded. Should only be called after update-downloaded has been emitted.
 
-**Description:** Get the current application version.
+Note: QuitAndInstall() will close all application windows first and only emit before-quit event on app after that. This is different from the normal quit event sequence.
 
-### ChannelAsync
-
-**Type:** Task<string>
-
-**Returns:** The update channel.
-
-**Description:** Get the update channel. Not applicable for GitHub.
-
-### RequestHeadersAsync
-
-**Type:** Task<Dictionary<string, string>>
-
-**Returns:** The request headers.
-
-**Description:** Get the current request headers.
+**Parameters:**
+- `isSilent` - Windows-only: Runs the installer in silent mode. Defaults to false
+- `isForceRunAfter` - Run the app after finish even on silent install. Not applicable for macOS
 
 ## Events
 
-### OnError
+#### ⚡ `OnCheckingForUpdate`
+Emitted when checking if an update has started.
 
-**Description:** Emitted when there is an error while updating.
+#### ⚡ `OnDownloadProgress`
+Emitted on download progress.
 
-### OnCheckingForUpdate
+#### ⚡ `OnError`
+Emitted when there is an error while updating.
 
-**Description:** Emitted when checking if an update has started.
+#### ⚡ `OnUpdateAvailable`
+Emitted when there is an available update. The update is downloaded automatically if AutoDownload is true.
 
-### OnUpdateAvailable
+#### ⚡ `OnUpdateDownloaded`
+Emitted on download complete.
 
-**Description:** Emitted when there is an available update. The update is downloaded automatically if AutoDownload is true.
-
-### OnUpdateNotAvailable
-
-**Description:** Emitted when there is no available update.
-
-### OnDownloadProgress
-
-**Description:** Emitted on download progress.
-
-### OnUpdateDownloaded
-
-**Description:** Emitted on download complete.
+#### ⚡ `OnUpdateNotAvailable`
+Emitted when there is no available update.
 
 ## Usage Examples
 

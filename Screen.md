@@ -5,69 +5,66 @@ Access display and screen information for responsive layouts.
 
 The `Electron.Screen` API provides access to screen and display information, including screen size, display metrics, cursor position, and multi-monitor configurations. This is essential for creating responsive applications that adapt to different screen configurations.
 
-## Key Methods
+## Methods
 
-### Display Information
+#### 🧊 `Task<Display[]> GetAllDisplaysAsync()`
+Gets information about all available displays.
 
-#### GetPrimaryDisplayAsync()
+**Returns:**
 
-**Returns:** The primary display.
+An array of displays that are currently available.
 
-**Description:** Gets information about the primary display (main screen).
+#### 🧊 `Task<Point> GetCursorScreenPointAsync()`
+Gets the current position of the mouse cursor on screen.
 
-#### GetAllDisplaysAsync()
+**Returns:**
 
-**Returns:** An array of displays that are currently available.
+The current absolute position of the mouse pointer.
 
-**Description:** Gets information about all available displays.
-
-#### GetDisplayNearestPointAsync(Point)
-
-**Parameters:**
-- `point` - The point to find the nearest display for
-
-**Returns:** The display nearest the specified point.
-
-**Description:** Gets the display that is closest to the specified point.
-
-#### GetDisplayMatchingAsync(Rectangle)
+#### 🧊 `Task<Display> GetDisplayMatchingAsync(Rectangle rectangle)`
+Gets the display that most closely intersects the provided bounds.
 
 **Parameters:**
 - `rectangle` - The rectangle to find the matching display for
 
-**Returns:** The display that most closely intersects the provided bounds.
+**Returns:**
 
-**Description:** Gets the display that most closely intersects the provided bounds.
+The display that most closely intersects the provided bounds.
 
-### Cursor Information
+#### 🧊 `Task<Display> GetDisplayNearestPointAsync(Point point)`
+Gets the display that is closest to the specified point.
 
-#### GetCursorScreenPointAsync()
+**Parameters:**
+- `point` - The point to find the nearest display for
 
-**Returns:** The current absolute position of the mouse pointer.
+**Returns:**
 
-**Description:** Gets the current position of the mouse cursor on screen.
+The display nearest the specified point.
 
-### Platform-Specific Information
+#### 🧊 `Task<int> GetMenuBarHeightAsync()`
+macOS: The height of the menu bar in pixels.
 
-#### GetMenuBarHeightAsync()
+**Returns:**
 
-**Returns:** The height of the menu bar in pixels.
+The height of the menu bar in pixels.
 
-**Description:** macOS: The height of the menu bar in pixels.
+#### 🧊 `Task<Display> GetPrimaryDisplayAsync()`
+Gets information about the primary display (main screen).
+
+**Returns:**
+
+The primary display.
 
 ## Events
 
-### OnDisplayAdded
+#### ⚡ `OnDisplayAdded`
+Emitted when a new Display has been added.
 
-**Description:** Emitted when a new Display has been added.
+#### ⚡ `OnDisplayMetricsChanged`
+Emitted when one or more metrics change in a display. The changedMetrics is an array of strings that describe the changes. Possible changes are bounds, workArea, scaleFactor and rotation.
 
-### OnDisplayRemoved
-
-**Description:** Emitted when oldDisplay has been removed.
-
-### OnDisplayMetricsChanged
-
-**Description:** Emitted when one or more metrics change in a display. The changedMetrics is an array of strings that describe the changes. Possible changes are bounds, workArea, scaleFactor and rotation.
+#### ⚡ `OnDisplayRemoved`
+Emitted when oldDisplay has been removed.
 
 ## Usage Examples
 

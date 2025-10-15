@@ -5,60 +5,50 @@ Communicate asynchronously from the main process to renderer processes.
 
 The `Electron.IpcMain` API provides inter-process communication between the main process and renderer processes. It allows you to send messages, listen for events, and handle communication between different parts of your Electron application.
 
-## Key Methods
+## Methods
 
-### Event Handling
-
-#### On(string, Action<object>)
+#### 🧊 `Task On(string channel, Action<object> listener)`
+Listens to channel, when a new message arrives listener would be called with listener(event, args...).
 
 **Parameters:**
 - `channel` - Channel name to listen on
 - `listener` - Callback method to handle incoming messages
 
-**Description:** Listens to channel, when a new message arrives listener would be called with listener(event, args...).
-
-#### OnSync(string, Func<object, object>)
+#### 🧊 `void OnSync(string channel, Func<object, object> listener)`
+Send a message to the renderer process synchronously via channel. Note: Sending a synchronous message will block the whole renderer process.
 
 **Parameters:**
 - `channel` - Channel name to listen on
 - `listener` - Synchronous callback method
 
-**Description:** Send a message to the renderer process synchronously via channel. Note: Sending a synchronous message will block the whole renderer process.
-
-#### Once(string, Action<object>)
+#### 🧊 `void Once(string channel, Action<object> listener)`
+Adds a one time listener method for the event. This listener is invoked only the next time a message is sent to channel, after which it is removed.
 
 **Parameters:**
 - `channel` - Channel name to listen on
 - `listener` - Callback method to handle the message once
 
-**Description:** Adds a one time listener method for the event. This listener is invoked only the next time a message is sent to channel, after which it is removed.
-
-#### RemoveAllListeners(string)
+#### 🧊 `void RemoveAllListeners(string channel)`
+Removes all listeners of the specified channel.
 
 **Parameters:**
 - `channel` - Channel name to remove listeners from
 
-**Description:** Removes all listeners of the specified channel.
-
-### Message Sending
-
-#### Send(BrowserWindow, string, params object[])
-
-**Parameters:**
-- `browserWindow` - Target browser window
-- `channel` - Channel name to send on
-- `data` - Arguments to send
-
-**Description:** Send a message to the renderer process asynchronously via channel.
-
-#### Send(BrowserView, string, params object[])
+#### 🧊 `void Send(BrowserView browserView, string channel, params object[] data)`
+Send a message to the BrowserView renderer process asynchronously via channel.
 
 **Parameters:**
 - `browserView` - Target browser view
 - `channel` - Channel name to send on
 - `data` - Arguments to send
 
-**Description:** Send a message to the BrowserView renderer process asynchronously via channel.
+#### 🧊 `void Send(BrowserWindow browserWindow, string channel, params object[] data)`
+Send a message to the renderer process asynchronously via channel.
+
+**Parameters:**
+- `browserWindow` - Target browser window
+- `channel` - Channel name to send on
+- `data` - Arguments to send
 
 ## Usage Examples
 

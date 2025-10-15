@@ -5,112 +5,93 @@ Display native system dialogs for opening and saving files, alerting, etc.
 
 The `Electron.Dialog` API provides access to native system dialogs for file operations, message boxes, and certificate trust dialogs. These dialogs are modal and provide a consistent user experience across different platforms.
 
-## Key Methods
+## Methods
 
-### File Dialogs
-
-#### ShowOpenDialogAsync
+#### 🧊 `Task<MessageBoxResult> ShowMessageBoxAsync(BrowserWindow browserWindow, MessageBoxOptions messageBoxOptions)`
+Shows a message box, it will block the process until the message box is closed. It returns the index of the clicked button. If a callback is passed, the dialog will not block the process.
 
 **Parameters:**
-- `browserWindow` (optional) - Parent window for modal behavior
+- `browserWindow` - The browserWindow argument allows the dialog to attach itself to a parent window, making it modal.
+- `messageBoxOptions` - Message content and configuration
+
+**Returns:**
+
+The API call will be asynchronous and the result will be passed via MessageBoxResult.
+
+#### 🧊 `Task<MessageBoxResult> ShowMessageBoxAsync(BrowserWindow browserWindow, string message)`
+Shows a message box, it will block the process until the message box is closed. It returns the index of the clicked button. If a callback is passed, the dialog will not block the process.
+
+**Parameters:**
+- `browserWindow` - The browserWindow argument allows the dialog to attach itself to a parent window, making it modal.
+- `message` - Message content
+
+**Returns:**
+
+The API call will be asynchronous and the result will be passed via MessageBoxResult.
+
+#### 🧊 `Task<MessageBoxResult> ShowMessageBoxAsync(MessageBoxOptions messageBoxOptions)`
+Shows a message box, it will block the process until the message box is closed. It returns the index of the clicked button. If a callback is passed, the dialog will not block the process.
+
+**Parameters:**
+- `messageBoxOptions` - Message content and configuration
+
+**Returns:**
+
+The API call will be asynchronous and the result will be passed via MessageBoxResult.
+
+#### 🧊 `Task<MessageBoxResult> ShowMessageBoxAsync(string message)`
+Shows a message box, it will block the process until the message box is closed. It returns the index of the clicked button. If a callback is passed, the dialog will not block the process.
+
+**Parameters:**
+- `message` - Message content
+
+**Returns:**
+
+The API call will be asynchronous and the result will be passed via MessageBoxResult.
+
+#### 🧊 `Task<string[]> ShowOpenDialogAsync(BrowserWindow browserWindow, OpenDialogOptions options)`
+Note: On Windows and Linux an open dialog can not be both a file selector and a directory selector, so if you set properties to ['openFile', 'openDirectory'] on these platforms, a directory selector will be shown.
+
+**Parameters:**
+- `browserWindow` - The browserWindow argument allows the dialog to attach itself to a parent window, making it modal.
 - `options` - Dialog configuration options
 
-**Returns:** Array of selected file paths
+**Returns:**
 
-#### ShowSaveDialogAsync
+An array of file paths chosen by the user
+
+#### 🧊 `Task<string> ShowSaveDialogAsync(BrowserWindow browserWindow, SaveDialogOptions options)`
+Dialog for save files.
 
 **Parameters:**
-- `browserWindow` (optional) - Parent window for modal behavior
+- `browserWindow` - The browserWindow argument allows the dialog to attach itself to a parent window, making it modal.
 - `options` - Dialog configuration options
 
-**Returns:** Selected file path or empty string if cancelled
+**Returns:**
 
-### Message Dialogs
+Returns String, the path of the file chosen by the user, if a callback is provided it returns an empty string.
 
-#### ShowMessageBoxAsync
+#### 🧊 `void ShowErrorBox(string title, string content)`
+Displays a modal dialog that shows an error message.
 
-**Parameters:**
-- `browserWindow` (optional) - Parent window for modal behavior
-- `message` or `messageBoxOptions` - Message content and configuration
-
-**Returns:** MessageBoxResult with response index and checkbox state
-
-#### ShowErrorBox
+This API can be called safely before the ready event the app module emits, it is usually used to report errors in early stage of startup.If called before the app readyevent on Linux, the message will be emitted to stderr, and no GUI dialog will appear.
 
 **Parameters:**
-- `title` - Dialog title
-- `content` - Error message content
+- `title` - The title to display in the error box.
+- `content` - The text content to display in the error box.
 
-### Certificate Dialogs
-
-#### ShowCertificateTrustDialogAsync
+#### 🧊 `Task ShowCertificateTrustDialogAsync(BrowserWindow browserWindow, CertificateTrustDialogOptions options)`
+On macOS, this displays a modal dialog that shows a message and certificate information, and gives the user the option of trusting/importing the certificate. If you provide a browserWindow argument the dialog will be attached to the parent window, making it modal.
 
 **Parameters:**
-- `browserWindow` (optional) - Parent window for modal behavior
+- `browserWindow` - Parent window for modal behavior
 - `options` - Certificate trust dialog options
 
-## Dialog Options
+#### 🧊 `Task ShowCertificateTrustDialogAsync(CertificateTrustDialogOptions options)`
+On macOS, this displays a modal dialog that shows a message and certificate information, and gives the user the option of trusting/importing the certificate. If you provide a browserWindow argument the dialog will be attached to the parent window, making it modal.
 
-### OpenDialogOptions
-
-```csharp
-var options = new OpenDialogOptions
-{
-    Title = "Select Files",
-    DefaultPath = "/home/user/documents",
-    ButtonLabel = "Select",
-    Properties = new[]
-    {
-        OpenDialogProperty.OpenFile,
-        OpenDialogProperty.MultiSelections,
-        OpenDialogProperty.CreateDirectory
-    },
-    Filters = new[]
-    {
-        new FileFilter { Name = "Images", Extensions = new[] { "jpg", "png", "gif" } },
-        new FileFilter { Name = "All Files", Extensions = new[] { "*" } }
-    }
-};
-```
-
-### SaveDialogOptions
-
-```csharp
-var options = new SaveDialogOptions
-{
-    Title = "Save As",
-    DefaultPath = "document.txt",
-    ButtonLabel = "Save",
-    Filters = new[]
-    {
-        new FileFilter { Name = "Text Files", Extensions = new[] { "txt" } }
-    }
-};
-```
-
-### MessageBoxOptions
-
-```csharp
-var options = new MessageBoxOptions
-{
-    Type = MessageBoxType.Info,
-    Title = "Information",
-    Message = "Operation completed successfully.",
-    Buttons = new[] { "OK" },
-    DefaultId = 0,
-    CancelId = 0
-};
-```
-
-## Platform-Specific Behavior
-
-### Windows & Linux
-- File vs Directory Selection: Cannot show both file and directory selection simultaneously
-- Property Priority: If both `openFile` and `openDirectory` are set, directory selection takes precedence
-
-### macOS
-- Certificate Dialogs: Full certificate trust dialog support
-- File Type Handling: Enhanced file type filtering and preview
+**Parameters:**
+- `options` - Certificate trust dialog options
 
 ## Usage Examples
 

@@ -5,65 +5,56 @@ Create and manage browser windows, control window behavior and appearance.
 
 The `Electron.WindowManager` API provides comprehensive control over browser windows in your Electron application. It handles window creation, management, and coordination with the application lifecycle.
 
-## Key Methods
+## Properties
 
-### Window Creation
+#### 📋 `IReadOnlyCollection<BrowserView> BrowserViews`
+Gets a read-only collection of all currently open browser views.
 
-#### CreateWindowAsync(string)
+#### 📋 `IReadOnlyCollection<BrowserWindow> BrowserWindows`
+Gets a read-only collection of all currently open browser windows.
 
-**Parameters:**
-- `loadUrl` (optional) - URL to load in the window. Defaults to "http://localhost"
+#### 📋 `bool IsQuitOnWindowAllClosed`
+Controls whether the application quits when all windows are closed. Default is true.
 
-**Returns:** The created BrowserWindow instance
+## Methods
 
-**Description:** Creates a new browser window with default options.
+#### 🧊 `Task<BrowserView> CreateBrowserViewAsync()`
+Creates a new browser view with default options.
 
-#### CreateWindowAsync(BrowserWindowOptions, string)
+**Returns:**
 
-**Parameters:**
-- `options` - Window configuration options
-- `loadUrl` (optional) - URL to load in the window. Defaults to "http://localhost"
+The created BrowserView instance.
 
-**Returns:** The created BrowserWindow instance
-
-**Description:** Creates a new browser window with custom options.
-
-### Browser View Management
-
-#### CreateBrowserViewAsync()
-
-**Returns:** The created BrowserView instance
-
-**Description:** Creates a new browser view with default options.
-
-#### CreateBrowserViewAsync(BrowserViewConstructorOptions)
+#### 🧊 `Task<BrowserView> CreateBrowserViewAsync(BrowserViewConstructorOptions options)`
+Creates a new browser view with custom options.
 
 **Parameters:**
 - `options` - Browser view configuration options
 
-**Returns:** The created BrowserView instance
+**Returns:**
 
-**Description:** Creates a new browser view with custom options.
+The created BrowserView instance.
 
-## Properties
+#### 🧊 `Task<BrowserWindow> CreateWindowAsync(string loadUrl = "http://localhost")`
+Creates a new browser window with default options.
 
-### IsQuitOnWindowAllClosed
+**Parameters:**
+- `loadUrl` - URL to load in the window. Defaults to "http://localhost"
 
-**Type:** bool
+**Returns:**
 
-**Description:** Controls whether the application quits when all windows are closed. Default is true.
+The created BrowserWindow instance.
 
-### BrowserWindows
+#### 🧊 `Task<BrowserWindow> CreateWindowAsync(BrowserWindowOptions options, string loadUrl = "http://localhost")`
+Creates a new browser window with custom options.
 
-**Type:** IReadOnlyCollection<BrowserWindow>
+**Parameters:**
+- `options` - Window configuration options
+- `loadUrl` - URL to load in the window. Defaults to "http://localhost"
 
-**Description:** Gets a read-only collection of all currently open browser windows.
+**Returns:**
 
-### BrowserViews
-
-**Type:** IReadOnlyCollection<BrowserView>
-
-**Description:** Gets a read-only collection of all currently open browser views.
+The created BrowserWindow instance.
 
 ## Usage Examples
 

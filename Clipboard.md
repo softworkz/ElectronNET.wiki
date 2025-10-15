@@ -5,139 +5,128 @@ Perform copy and paste operations on the system clipboard.
 
 The `Electron.Clipboard` API provides comprehensive access to the system clipboard, supporting multiple data formats including text, HTML, RTF, images, and custom data. It enables reading from and writing to the clipboard with platform-specific behavior.
 
-## Key Methods
+## Methods
 
-### Text Operations
-
-#### ReadTextAsync(string)
-
-**Parameters:**
-- `type` (optional) - Clipboard type
-
-**Returns:** The content in the clipboard as plain text.
-
-**Description:** Read the content in the clipboard as plain text.
-
-#### WriteText(string, string)
+#### 🧊 `Task<string[]> AvailableFormatsAsync(string type = "")`
+Get an array of supported formats for the clipboard type.
 
 **Parameters:**
-- `text` - Text content to write
-- `type` (optional) - Clipboard type
+- `type` - Clipboard type
 
-**Description:** Writes the text into the clipboard as plain text.
+**Returns:**
 
-### Rich Text Operations
+An array of supported formats for the clipboard type.
 
-#### ReadHTMLAsync(string)
-
-**Parameters:**
-- `type` (optional) - Clipboard type
-
-**Returns:** The content in the clipboard as markup.
-
-**Description:** Read the content in the clipboard as HTML markup.
-
-#### WriteHTML(string, string)
+#### 🧊 `void Clear(string type = "")`
+Clears the clipboard content.
 
 **Parameters:**
-- `markup` - HTML markup to write
-- `type` (optional) - Clipboard type
+- `type` - Clipboard type
 
-**Description:** Writes markup to the clipboard.
+#### 🧊 `Task<ReadBookmark> ReadBookmarkAsync()`
+Returns an Object containing title and url keys representing the bookmark in the clipboard. The title and url values will be empty strings when the bookmark is unavailable.
 
-#### ReadRTFAsync(string)
+**Returns:**
+
+Object containing title and url keys representing the bookmark in the clipboard.
+
+#### 🧊 `Task<string> ReadFindTextAsync()`
+macOS: The text on the find pasteboard. This method uses synchronous IPC when called from the renderer process. The cached value is reread from the find pasteboard whenever the application is activated.
+
+**Returns:**
+
+The text on the find pasteboard.
+
+#### 🧊 `Task<string> ReadHTMLAsync(string type = "")`
+Read the content in the clipboard as HTML markup.
 
 **Parameters:**
-- `type` (optional) - Clipboard type
+- `type` - Clipboard type
 
-**Returns:** The content in the clipboard as RTF.
+**Returns:**
 
-**Description:** Read the content in the clipboard as RTF.
+The content in the clipboard as markup.
 
-#### WriteRTF(string, string)
+#### 🧊 `Task<NativeImage> ReadImageAsync(string type = "")`
+Read an image from the clipboard.
 
 **Parameters:**
-- `text` - RTF content to write
-- `type` (optional) - Clipboard type
+- `type` - Clipboard type
 
-**Description:** Writes the text into the clipboard in RTF.
+**Returns:**
 
-### Bookmark Operations
+An image from the clipboard.
 
-#### ReadBookmarkAsync()
+#### 🧊 `Task<string> ReadRTFAsync(string type = "")`
+Read the content in the clipboard as RTF.
 
-**Returns:** Object containing title and url keys representing the bookmark in the clipboard.
+**Parameters:**
+- `type` - Clipboard type
 
-**Description:** Returns an Object containing title and url keys representing the bookmark in the clipboard. The title and url values will be empty strings when the bookmark is unavailable.
+**Returns:**
 
-#### WriteBookmark(string, string, string)
+The content in the clipboard as RTF.
+
+#### 🧊 `Task<string> ReadTextAsync(string type = "")`
+Read the content in the clipboard as plain text.
+
+**Parameters:**
+- `type` - Clipboard type
+
+**Returns:**
+
+The content in the clipboard as plain text.
+
+#### 🧊 `void Write(Data data, string type = "")`
+Writes data to the clipboard.
+
+**Parameters:**
+- `data` - Data object to write
+- `type` - Clipboard type
+
+#### 🧊 `void WriteBookmark(string title, string url, string type = "")`
+Writes the title and url into the clipboard as a bookmark.
+
+Note: Most apps on Windows don't support pasting bookmarks into them so you can use clipboard.write to write both a bookmark and fallback text to the clipboard.
 
 **Parameters:**
 - `title` - Bookmark title
 - `url` - Bookmark URL
-- `type` (optional) - Clipboard type
+- `type` - Clipboard type
 
-**Description:** Writes the title and url into the clipboard as a bookmark.
-
-### macOS-Specific Operations
-
-#### ReadFindTextAsync()
-
-**Returns:** The text on the find pasteboard.
-
-**Description:** macOS: The text on the find pasteboard. This method uses synchronous IPC when called from the renderer process.
-
-#### WriteFindText(string)
+#### 🧊 `void WriteFindText(string text)`
+macOS: Writes the text into the find pasteboard as plain text. This method uses synchronous IPC when called from the renderer process.
 
 **Parameters:**
 - `text` - Text to write to find pasteboard
 
-**Description:** macOS: Writes the text into the find pasteboard as plain text.
-
-### Clipboard Management
-
-#### Clear(string)
+#### 🧊 `void WriteHTML(string markup, string type = "")`
+Writes markup to the clipboard.
 
 **Parameters:**
-- `type` (optional) - Clipboard type
+- `markup` - HTML markup to write
+- `type` - Clipboard type
 
-**Description:** Clears the clipboard content.
-
-#### AvailableFormatsAsync(string)
-
-**Parameters:**
-- `type` (optional) - Clipboard type
-
-**Returns:** An array of supported formats for the clipboard type.
-
-**Description:** Get an array of supported formats for the clipboard type.
-
-### Binary Data Operations
-
-#### Write(Data, string)
-
-**Parameters:**
-- `data` - Data object to write
-- `type` (optional) - Clipboard type
-
-**Description:** Writes data to the clipboard.
-
-#### ReadImageAsync(string)
-
-**Parameters:**
-- `type` (optional) - Clipboard type
-
-**Returns:** An image from the clipboard.
-
-**Description:** Read an image from the clipboard.
-
-#### WriteImage(NativeImage, string)
+#### 🧊 `void WriteImage(NativeImage image, string type = "")`
+Writes an image to the clipboard.
 
 **Parameters:**
 - `image` - Image to write to clipboard
-- `type` (optional) - Clipboard type
+- `type` - Clipboard type
 
-**Description:** Writes an image to the clipboard.
+#### 🧊 `void WriteRTF(string text, string type = "")`
+Writes the text into the clipboard in RTF.
+
+**Parameters:**
+- `text` - RTF content to write
+- `type` - Clipboard type
+
+#### 🧊 `void WriteText(string text, string type = "")`
+Writes the text into the clipboard as plain text.
+
+**Parameters:**
+- `text` - Text content to write
+- `type` - Clipboard type
 
 ## Usage Examples
 

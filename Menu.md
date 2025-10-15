@@ -5,47 +5,34 @@ Create application menus, context menus, and menu items with full keyboard short
 
 The `Electron.Menu` API provides comprehensive control over application menus and context menus. It supports native platform menus with custom menu items, submenus, keyboard shortcuts, and role-based menu items.
 
-## Key Methods
+## Properties
 
-### Application Menu
+#### 📋 `IReadOnlyDictionary<int, ReadOnlyCollection<MenuItem>> ContextMenuItems`
+Gets a read-only dictionary of all current context menu items, keyed by browser window ID.
 
-#### SetApplicationMenu(MenuItem[])
+#### 📋 `IReadOnlyCollection<MenuItem> MenuItems`
+Gets a read-only collection of all current application menu items.
 
-**Parameters:**
-- `menuItems` - Array of MenuItem objects defining the application menu
+## Methods
 
-**Description:** Sets the application menu for the entire application.
-
-### Context Menus
-
-#### SetContextMenu(BrowserWindow, MenuItem[])
-
-**Parameters:**
-- `browserWindow` - The browser window to attach the context menu to
-- `menuItems` - Array of MenuItem objects defining the context menu
-
-**Description:** Sets a context menu for a specific browser window.
-
-#### ContextMenuPopup(BrowserWindow)
+#### 🧊 `void ContextMenuPopup(BrowserWindow browserWindow)`
+Shows the context menu for the specified browser window.
 
 **Parameters:**
 - `browserWindow` - The browser window to show the context menu for
 
-**Description:** Shows the context menu for the specified browser window.
+#### 🧊 `void SetApplicationMenu(MenuItem[] menuItems)`
+Sets the application menu for the entire application.
 
-## Properties
+**Parameters:**
+- `menuItems` - Array of MenuItem objects defining the application menu
 
-### MenuItems
+#### 🧊 `void SetContextMenu(BrowserWindow browserWindow, MenuItem[] menuItems)`
+Sets a context menu for a specific browser window.
 
-**Type:** IReadOnlyCollection<MenuItem>
-
-**Description:** Gets a read-only collection of all current application menu items.
-
-### ContextMenuItems
-
-**Type:** IReadOnlyDictionary<int, ReadOnlyCollection<MenuItem>>
-
-**Description:** Gets a read-only dictionary of all current context menu items, keyed by browser window ID.
+**Parameters:**
+- `browserWindow` - The browser window to attach the context menu to
+- `menuItems` - Array of MenuItem objects defining the context menu
 
 ## Usage Examples
 
